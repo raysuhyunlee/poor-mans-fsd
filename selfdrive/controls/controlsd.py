@@ -23,7 +23,7 @@ from selfdrive.controls.lib.latcontrol_pid import LatControlPID
 from selfdrive.controls.lib.latcontrol_indi import LatControlINDI
 from selfdrive.controls.lib.latcontrol_angle import LatControlAngle, STEER_ANGLE_SATURATION_THRESHOLD
 from selfdrive.controls.lib.latcontrol_torque import LatControlTorque
-from selfdrive.controls.lib.events import Events, ET
+from selfdrive.controls.lib.events import Events, ET, EVENT_NAME
 from selfdrive.controls.lib.alertmanager import AlertManager, set_offroad_alert
 from selfdrive.controls.lib.vehicle_model import VehicleModel
 from selfdrive.locationd.calibrationd import Calibration
@@ -49,6 +49,7 @@ State = log.ControlsState.OpenpilotState
 PandaType = log.PandaState.PandaType
 Desire = log.LateralPlan.Desire
 XState = log.LongitudinalPlan.XState
+STATE_NAME = {v: k for k, v in State.schema.enumerants.items()}
 LaneChangeState = log.LateralPlan.LaneChangeState
 LaneChangeDirection = log.LateralPlan.LaneChangeDirection
 EventName = car.CarEvent.EventName
@@ -909,6 +910,13 @@ class Controls:
     #self.debugText2 = self.LoC.debugLoCText
     #self.debugText2 = self.LaC.latDebugText
     controlsState.debugText2 = self.debugText2
+    # 인게이지 디버그: ShowDebugUI 켜면 화면 우측에 표시
+    if self.CP.carName == "hyundai":
+      ci_cs = self.CI.CS
+      controlsState.debugText2 = "ENG avail={} lamp={} mainBtn={} st={} engageable={} ev={}".format(
+        int(CS.cruiseState.available), int(getattr(ci_cs, 'cruise_lamp_m', False)), int(any(ci_cs.main_buttons)),
+        STATE_NAME.get(self.state, self.state), int(not self.events.any(ET.NO_ENTRY)),
+        ",".join(EVENT_NAME[e] for e in self.events.names))
     controlsState.longActiveUser = self.cruise_helper.longActiveUser
     controlsState.longActiveUserReady = self.cruise_helper.longActiveUserReady
     controlsState.cruiseButtonCounter = self.cruiseButtonCounter
