@@ -791,7 +791,7 @@ void Device::updateWakefulness(const UIState &s) {
   } else if (interactive_timeout > 0 && --interactive_timeout == 0) {
     emit interactiveTimout();
   }
-  setAwake(s.scene.ignition || interactive_timeout > 0);
+  setAwake(true);
 }
 
 UIState *uiState() {
