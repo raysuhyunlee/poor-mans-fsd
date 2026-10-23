@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Download or upload the C2 (EON) boot logo stored in the splash partition.
 
-  python3 scripts/c2_logo.py download <ip> [-o logo.png]
-  python3 scripts/c2_logo.py upload <ip> logo.png
+  python3 scripts/logo.py download <ip> [-o logo.png]
+  python3 scripts/logo.py upload <ip> logo.png
 
 Images on the PC are landscape 1920x1080. The device stores them portrait
 (1080x1920, raw BGR after a 512-byte "SPLASH!!" header).
