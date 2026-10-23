@@ -1,1 +1,1 @@
-#define COMMA_VERSION "APILOT23.09.19"
+#define COMMA_VERSION "1.0.0"

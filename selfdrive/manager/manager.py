@@ -196,6 +196,7 @@ def manager_init() -> None:
   params.put("GitCommit", get_commit(default=""))
   params.put("GitBranch", get_short_branch(default=""))
   params.put("GitRemote", get_origin(default=""))
+  params.put("UpdaterCurrentDescription", f"{get_version()} / {get_short_branch(default='')} / {get_commit(default='')[:7]}")
 
   # set dongle id
   reg_res = register(show_spinner=True)
