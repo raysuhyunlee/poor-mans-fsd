@@ -1,0 +1,2170 @@
+{
+  "version": "2.21",
+  "children": [
+    {
+      "type": "frame",
+      "id": "zqZlt",
+      "x": 0,
+      "y": 0,
+      "name": "Onroad / Before",
+      "clip": true,
+      "width": 2160,
+      "height": 1080,
+      "fill": "$engaged-border",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "g4iLZs",
+          "x": 20,
+          "y": 20,
+          "name": "Camera Feed",
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "images/onroad_camera.png",
+            "mode": "stretch"
+          },
+          "width": 2120,
+          "height": 1040
+        },
+        {
+          "type": "group",
+          "id": "j2LofJ",
+          "x": 0,
+          "y": 0,
+          "name": "Clock",
+          "children": [
+            {
+              "type": "text",
+              "id": "dGdOD",
+              "x": 60,
+              "y": 96,
+              "name": "Time",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 8,
+                    "y": 8
+                  }
+                }
+              ],
+              "content": "08:34",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 100,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "Qc1Xl",
+              "x": 44,
+              "y": 207,
+              "name": "Date",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 8,
+                    "y": 8
+                  }
+                }
+              ],
+              "content": "04-23-Sun",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 60,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "Aof6j",
+          "x": 0,
+          "y": 0,
+          "name": "Radar Tracks",
+          "children": [
+            {
+              "type": "group",
+              "id": "ril1d",
+              "x": 0,
+              "y": 0,
+              "name": "Track 63",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 15,
+                  "id": "g5aiw",
+                  "x": 768,
+                  "y": 536,
+                  "name": "Badge",
+                  "fill": "$hud-green",
+                  "width": 102,
+                  "height": 42
+                },
+                {
+                  "type": "text",
+                  "id": "V7TP1",
+                  "x": 795,
+                  "y": 537,
+                  "name": "Speed",
+                  "fill": "$hud-white",
+                  "effect": [
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 3,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 2.12,
+                        "y": 2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -2.12,
+                        "y": 2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -3,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -2.12,
+                        "y": -2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 0,
+                        "y": -3
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 2.12,
+                        "y": -2.12
+                      }
+                    }
+                  ],
+                  "content": "63",
+                  "lineHeight": 1,
+                  "fontFamily": "$hud-font",
+                  "fontSize": 40,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "id": "w59kCs",
+              "x": 0,
+              "y": 0,
+              "name": "Track 45_",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 15,
+                  "id": "U04kRz",
+                  "x": 979,
+                  "y": 518,
+                  "name": "Badge",
+                  "fill": "$hud-green",
+                  "width": 126,
+                  "height": 50
+                },
+                {
+                  "type": "text",
+                  "id": "DDYR0",
+                  "x": 1009,
+                  "y": 526,
+                  "name": "Speed",
+                  "fill": "$hud-white",
+                  "effect": [
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 3,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 2.12,
+                        "y": 2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -2.12,
+                        "y": 2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -3,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -2.12,
+                        "y": -2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 0,
+                        "y": -3
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 2.12,
+                        "y": -2.12
+                      }
+                    }
+                  ],
+                  "content": "45_",
+                  "lineHeight": 1,
+                  "fontFamily": "$hud-font",
+                  "fontSize": 40,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "id": "Nzbx4",
+              "x": 0,
+              "y": 0,
+              "name": "Track 21",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 15,
+                  "id": "XvzNb",
+                  "x": 1832,
+                  "y": 574,
+                  "name": "Badge",
+                  "fill": "$hud-green",
+                  "width": 106,
+                  "height": 42
+                },
+                {
+                  "type": "text",
+                  "id": "sGAey",
+                  "x": 1861,
+                  "y": 575,
+                  "name": "Speed",
+                  "fill": "$hud-white",
+                  "effect": [
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 3,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 2.12,
+                        "y": 2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -2.12,
+                        "y": 2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -3,
+                        "y": 0
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": -2.12,
+                        "y": -2.12
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 0,
+                        "y": -3
+                      }
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "$hud-outline",
+                      "offset": {
+                        "x": 2.12,
+                        "y": -2.12
+                      }
+                    }
+                  ],
+                  "content": "21",
+                  "lineHeight": 1,
+                  "fontFamily": "$hud-font",
+                  "fontSize": 40,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "ellipse",
+              "id": "s8MdUA",
+              "x": 967.5,
+              "y": 476.5,
+              "name": "Lead Dot",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1.3,
+                  "height": 1.3
+                },
+                "colors": [
+                  {
+                    "color": "#6BE38F",
+                    "position": 0
+                  },
+                  {
+                    "color": "#00B034",
+                    "position": 0.4
+                  },
+                  {
+                    "color": "#00A02A",
+                    "position": 0.8
+                  },
+                  {
+                    "color": "#007F14",
+                    "position": 1
+                  }
+                ],
+                "center": {
+                  "x": 0.38,
+                  "y": 0.32
+                }
+              },
+              "width": 51,
+              "height": 51
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "UVS4f",
+          "x": 0,
+          "y": 0,
+          "name": "Gap",
+          "children": [
+            {
+              "type": "text",
+              "id": "v8QwV",
+              "x": 710,
+              "y": 577,
+              "name": "Label",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "GAP",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 25,
+              "fontWeight": "700"
+            },
+            {
+              "type": "rectangle",
+              "id": "mAlv0",
+              "x": 719,
+              "y": 617,
+              "name": "Level",
+              "fill": "$hud-green",
+              "width": 34,
+              "height": 50
+            },
+            {
+              "type": "rectangle",
+              "id": "QqgXc",
+              "x": 717,
+              "y": 601,
+              "name": "Cell 1",
+              "width": 38,
+              "height": 16.5,
+              "stroke": "$hud-white",
+              "strokeWidth": 4
+            },
+            {
+              "type": "rectangle",
+              "id": "R5hnJn",
+              "x": 717,
+              "y": 617.5,
+              "name": "Cell 2",
+              "width": 38,
+              "height": 16.5,
+              "stroke": "$hud-white",
+              "strokeWidth": 4
+            },
+            {
+              "type": "rectangle",
+              "id": "U6o94w",
+              "x": 717,
+              "y": 634,
+              "name": "Cell 3",
+              "width": 38,
+              "height": 16.5,
+              "stroke": "$hud-white",
+              "strokeWidth": 4
+            },
+            {
+              "type": "rectangle",
+              "id": "zsiHf",
+              "x": 717,
+              "y": 650.5,
+              "name": "Cell 4",
+              "width": 38,
+              "height": 16.5,
+              "stroke": "$hud-white",
+              "strokeWidth": 4
+            },
+            {
+              "type": "text",
+              "id": "w2L3I4",
+              "x": 777,
+              "y": 614,
+              "name": "Value",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "4",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 50,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "iocJ1",
+              "x": 764,
+              "y": 695,
+              "name": "Mode",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "일반",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 30,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "nodaj",
+          "x": 0,
+          "y": 0,
+          "name": "Path",
+          "children": [
+            {
+              "type": "path",
+              "id": "UGzbC",
+              "x": 750,
+              "y": 689,
+              "name": "Chevron Near",
+              "geometry": "M750 832.5l65-85 144-58.5 143.5 58.5 65 85-208.5-74.5z",
+              "viewBox": [
+                750,
+                689,
+                417.5,
+                143.5
+              ],
+              "fill": "#9C7430EE",
+              "width": 417.5,
+              "height": 143.5,
+              "stroke": "#FFFFFFB3",
+              "strokeWidth": 1.5
+            },
+            {
+              "type": "path",
+              "id": "B9Nxh",
+              "x": 857.5,
+              "y": 627.5,
+              "name": "Chevron Far",
+              "geometry": "M857.5 690l35-40 65-22.5 67.5 22.5 35 40-102.5-37.5z",
+              "viewBox": [
+                857.5,
+                627.5,
+                202.5,
+                62.5
+              ],
+              "fill": "#9C7430EE",
+              "width": 202.5,
+              "height": 62.5,
+              "stroke": "#FFFFFFB3",
+              "strokeWidth": 1.5
+            },
+            {
+              "type": "path",
+              "id": "QL78g",
+              "x": 846.5,
+              "y": 679,
+              "name": "Bracket L",
+              "geometry": "M846.5 679l0 18q0 10 10.5 10l16 0",
+              "viewBox": [
+                846.5,
+                679,
+                26.5,
+                28
+              ],
+              "width": 26.5,
+              "height": 28,
+              "stroke": "#F5EA1F",
+              "strokeWidth": 7,
+              "strokeLinejoin": "round",
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "path",
+              "id": "R9cCY4",
+              "x": 1040,
+              "y": 679,
+              "name": "Bracket R",
+              "geometry": "M1066.5 679l0 18q0 10-10.5 10l-16 0",
+              "viewBox": [
+                1040,
+                679,
+                26.5,
+                28
+              ],
+              "width": 26.5,
+              "height": 28,
+              "stroke": "#F5EA1F",
+              "strokeWidth": 7,
+              "strokeLinejoin": "round",
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "text",
+              "id": "ApxBb",
+              "x": 884,
+              "y": 741,
+              "name": "Long State",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "정속주행",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 40,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "riuEe",
+          "x": 0,
+          "y": 0,
+          "name": "Accel / RPM",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "A1c8Am",
+              "x": 1098,
+              "y": 603,
+              "name": "ACC Frame",
+              "width": 38,
+              "height": 129,
+              "stroke": "$hud-white",
+              "strokeWidth": 4
+            },
+            {
+              "type": "rectangle",
+              "id": "g35pMX",
+              "x": 1100,
+              "y": 666,
+              "name": "ACC Level",
+              "fill": "$hud-yellow",
+              "width": 34,
+              "height": 2
+            },
+            {
+              "type": "rectangle",
+              "id": "YozHJ",
+              "x": 1161,
+              "y": 669,
+              "name": "RPM Level",
+              "fill": "$hud-blue",
+              "width": 34,
+              "height": 63
+            },
+            {
+              "type": "rectangle",
+              "id": "AvN4J",
+              "x": 1159,
+              "y": 603,
+              "name": "RPM Frame",
+              "width": 38,
+              "height": 129,
+              "stroke": "$hud-white",
+              "strokeWidth": 4
+            },
+            {
+              "type": "text",
+              "id": "S0OiL",
+              "x": 1093,
+              "y": 738,
+              "name": "ACC Label",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "ACC",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 25,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "eY8u4",
+              "x": 1150,
+              "y": 738,
+              "name": "RPM Label",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "RPM",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 25,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "z4d2q",
+          "x": 0,
+          "y": 0,
+          "name": "Driver Monitor",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "I09wE",
+              "x": 74,
+              "y": 821,
+              "name": "Background",
+              "fill": "#00000046",
+              "width": 192,
+              "height": 192
+            },
+            {
+              "type": "rectangle",
+              "id": "pyXUK",
+              "x": 95.5,
+              "y": 842.5,
+              "name": "Face Icon",
+              "opacity": 0.65,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/img_driver_face.png",
+                "mode": "stretch"
+              },
+              "width": 149,
+              "height": 149
+            },
+            {
+              "type": "path",
+              "id": "pvNLP",
+              "x": 133.84,
+              "y": 865.8,
+              "name": "Face Keypoints",
+              "geometry": "M164.02 865.8l-11.66 2.06-6.17 2.74-6.17 5.49-2.06 3.42-2.06 5.49-2.06 10.97 0 27.43 0.69 4.11 2.74 8.92 3.43 6.86 4.8 7.54 5.49 7.54 4.8 4.8 2.05 1.37 7.55 2.06 9.6 0 7.54-2.06 2.06-1.37 4.8-4.8 5.48-7.54 4.8-7.54 3.43-6.86 2.74-8.92 0.69-4.11 0-27.43-2.06-10.97-2.05-5.49-2.06-3.42-6.17-5.49-6.17-2.74-11.66-2.06-12.34 0",
+              "viewBox": [
+                133.84,
+                865.8,
+                72.69,
+                100.80000000000007
+              ],
+              "width": 72.69,
+              "height": 100.80000000000007,
+              "stroke": "#FFFFFFA6",
+              "strokeWidth": 5.2,
+              "strokeLinejoin": "round",
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "path",
+              "id": "A4CFDv",
+              "x": 103.5,
+              "y": 917,
+              "name": "Pose Yaw",
+              "geometry": "M103.5 917l133 0",
+              "viewBox": [
+                103.5,
+                917,
+                133,
+                1
+              ],
+              "width": 133,
+              "height": 1,
+              "stroke": "#19F14266",
+              "strokeWidth": 6.7,
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "path",
+              "id": "J1007K",
+              "x": 170,
+              "y": 850.5,
+              "name": "Pose Pitch",
+              "geometry": "M170 850.5l0 133",
+              "viewBox": [
+                170,
+                850.5,
+                1,
+                133
+              ],
+              "width": 1,
+              "height": 133,
+              "stroke": "#19F14266",
+              "strokeWidth": 6.7,
+              "strokeLinecap": "round"
+            },
+            {
+              "type": "text",
+              "id": "v74VDC",
+              "x": 48,
+              "y": 829,
+              "name": "TPMS 41",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "41",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 38,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "UsvWB",
+              "x": 234,
+              "y": 829,
+              "name": "TPMS 40",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "40",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 38,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "W2e6Q6",
+              "x": 51,
+              "y": 966,
+              "name": "TPMS 42",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "42",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 38,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "kx5Lx",
+              "x": 234,
+              "y": 966,
+              "name": "TPMS 40",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "40",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 38,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "ZPeZf",
+          "x": 0,
+          "y": 0,
+          "name": "Speed Limit",
+          "children": [
+            {
+              "type": "ellipse",
+              "id": "tsIuD",
+              "x": 354.5,
+              "y": 837,
+              "name": "Ring Outer",
+              "fill": "$hud-white",
+              "width": 140,
+              "height": 140
+            },
+            {
+              "type": "ellipse",
+              "id": "OBxhl",
+              "x": 359.5,
+              "y": 842,
+              "name": "Ring Red",
+              "fill": "$hud-red",
+              "width": 130,
+              "height": 130
+            },
+            {
+              "type": "ellipse",
+              "id": "hs2AR",
+              "x": 369.5,
+              "y": 852,
+              "name": "Ring Inner",
+              "fill": "$hud-white",
+              "width": 110,
+              "height": 110
+            },
+            {
+              "type": "text",
+              "id": "gVtlS",
+              "x": 390,
+              "y": 877,
+              "name": "Limit",
+              "fill": "#000000",
+              "content": "50",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 60,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "IzLzT",
+              "x": 365,
+              "y": 996,
+              "name": "Distance",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                }
+              ],
+              "content": "354 m",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 40,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "id": "gYxoP",
+          "x": 0,
+          "y": 0,
+          "name": "Speed",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "p7h0GN",
+              "x": 527,
+              "y": 859,
+              "name": "Speed BG",
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/speed_bg.png",
+                "mode": "stretch"
+              },
+              "width": 350,
+              "height": 150
+            },
+            {
+              "type": "text",
+              "id": "I0nmnm",
+              "x": 554,
+              "y": 860,
+              "name": "Current",
+              "fill": "$hud-white",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": 2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -3,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -3
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 2.12,
+                    "y": -2.12
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 8,
+                    "y": 8
+                  }
+                }
+              ],
+              "content": "80",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 120,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "QoSqi",
+              "x": 763,
+              "y": 886,
+              "name": "Set",
+              "fill": "$hud-green",
+              "effect": [
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 1,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0.71,
+                    "y": 0.71
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": 1
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -0.71,
+                    "y": 0.71
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -1,
+                    "y": 0
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": -0.71,
+                    "y": -0.71
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0,
+                    "y": -1
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 0.71,
+                    "y": -0.71
+                  }
+                },
+                {
+                  "type": "shadow",
+                  "shadowType": "outer",
+                  "color": "$hud-outline",
+                  "offset": {
+                    "x": 5,
+                    "y": 5
+                  }
+                }
+              ],
+              "content": "80",
+              "lineHeight": 1,
+              "fontFamily": "$hud-font",
+              "fontSize": 60,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "ellipse",
+          "id": "myOcx",
+          "x": 1969,
+          "y": 881,
+          "name": "Record",
+          "fill": "#C8382E",
+          "width": 95,
+          "height": 95
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "hud-white": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "hud-outline": {
+      "type": "color",
+      "value": "#000000"
+    },
+    "hud-green": {
+      "type": "color",
+      "value": "#00CB00"
+    },
+    "hud-yellow": {
+      "type": "color",
+      "value": "#DACA25"
+    },
+    "hud-blue": {
+      "type": "color",
+      "value": "#0000FF"
+    },
+    "hud-red": {
+      "type": "color",
+      "value": "#D72E2F"
+    },
+    "engaged-border": {
+      "type": "color",
+      "value": "#0E7744"
+    },
+    "hud-font": {
+      "type": "string",
+      "value": "Noto Sans KR"
+    }
+  },
+  "fileToken": "17b59352-0582-4d08-9086-1f7c45a62840"
+}
