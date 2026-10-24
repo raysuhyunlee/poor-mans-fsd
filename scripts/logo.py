@@ -9,7 +9,6 @@ Images on the PC are landscape 1920x1080. The device stores them portrait
 """
 import argparse
 import hashlib
-import os
 import struct
 import subprocess
 import sys
@@ -17,6 +16,7 @@ import time
 
 from PIL import Image
 
+HOST = "comma"  # ~/.ssh/config entry written by scripts/setup_ssh.py
 PARTITION = "/dev/block/bootdevice/by-name/splash"
 HEADER_SIZE = 512
 DEV_W, DEV_H = 1080, 1920
@@ -25,9 +25,9 @@ DATA_SIZE = HEADER_SIZE + DEV_W * DEV_H * 3
 
 
 def ssh(args, cmd, data=None):
-  ssh_cmd = ["ssh", "-i", os.path.expanduser(args.key), "-p", str(args.port),
+  ssh_cmd = ["ssh", "-o", f"HostName={args.ip}",
              "-o", "ConnectTimeout=10", "-o", "StrictHostKeyChecking=accept-new",
-             f"root@{args.ip}", cmd]
+             HOST, cmd]
   r = subprocess.run(ssh_cmd, input=data, capture_output=True)
   if r.returncode != 0:
     sys.exit(f"ssh failed: {r.stderr.decode().strip()}")
@@ -83,14 +83,12 @@ def upload(args):
   ssh(args, f"dd of={PARTITION} bs={HEADER_SIZE} conv=notrunc,fsync 2>/dev/null", data=new)
   if hashlib.sha256(read_splash(args)).digest() != hashlib.sha256(new).digest():
     sys.exit(f"verify failed! restore the backup with:\n"
-             f"  ssh -i {args.key} -p {args.port} root@{args.ip} 'dd of={PARTITION} bs={HEADER_SIZE} conv=notrunc,fsync' < {backup}")
+             f"  ssh -o HostName={args.ip} {HOST} 'dd of={PARTITION} bs={HEADER_SIZE} conv=notrunc,fsync' < {backup}")
   print("uploaded and verified. reboot the device to see the new logo.")
 
 
 def main():
   p = argparse.ArgumentParser(description="C2 boot logo download/upload")
-  p.add_argument("--key", default="~/.ssh/openpilot_rsa", help="ssh private key")
-  p.add_argument("--port", type=int, default=8022)
   sub = p.add_subparsers(dest="command", required=True)
 
   d = sub.add_parser("download", help="save the current logo as a 1920x1080 PNG")

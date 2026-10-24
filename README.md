@@ -4,6 +4,12 @@ Forked from [APILOT](https://github.com/ajouatom/openpilot/tree/apilot-c2)
 
 ## Installation
 
+One-time SSH setup: register your public key on GitHub, then run the script below with the private key name in `~/.ssh`. It adds a `Host comma` entry to `~/.ssh/config`. Then on the C2, add your GitHub username under Settings > Network > SSH Keys.
+
+```bash
+python3 scripts/setup_ssh.py <KEY_NAME>
+```
+
 Connect your PC and the C2 to the same network, then run with the C2's IP address.
 
 ```bash
@@ -14,7 +20,7 @@ python3 scripts/deploy.py install <IP>
 python3 scripts/deploy.py update <IP>
 ```
 
-The first boot takes a while because the code is built on the device. The SSH key defaults to `~/.ssh/openpilot_rsa`.
+The first boot takes a while because the code is built on the device.
 
 ## Changing the Boot Logo
 

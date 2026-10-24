@@ -9,17 +9,17 @@ clone succeeds, so a failed download leaves the current install untouched.
 update discards local changes on the device and resets to the remote branch.
 """
 import argparse
-import os
 import subprocess
 import sys
 
+HOST = "comma"  # ~/.ssh/config entry written by scripts/setup_ssh.py
 REPO = "https://github.com/raysuhyunlee/poor-mans-fsd.git"
 
 
 def ssh(args, cmd):
-  ssh_cmd = ["ssh", "-i", os.path.expanduser(args.key), "-p", str(args.port),
+  ssh_cmd = ["ssh", "-o", f"HostName={args.ip}",
              "-o", "ConnectTimeout=10", "-o", "StrictHostKeyChecking=accept-new",
-             f"root@{args.ip}", cmd]
+             HOST, cmd]
   if subprocess.run(ssh_cmd).returncode != 0:
     sys.exit("remote command failed")
 
@@ -43,8 +43,6 @@ def update(args):
 
 def main():
   p = argparse.ArgumentParser(description="C2 openpilot install/update")
-  p.add_argument("--key", default="~/.ssh/openpilot_rsa", help="ssh private key")
-  p.add_argument("--port", type=int, default=8022)
   sub = p.add_subparsers(dest="command", required=True)
 
   i = sub.add_parser("install", help="replace /data/openpilot with a fresh clone")
