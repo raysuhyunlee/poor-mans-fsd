@@ -917,6 +917,8 @@ class Controls:
         int(CS.cruiseState.available), int(getattr(ci_cs, 'cruise_lamp_m', False)), int(any(ci_cs.main_buttons)),
         STATE_NAME.get(self.state, self.state), int(not self.events.any(ET.NO_ENTRY)),
         ",".join(EVENT_NAME[e] for e in self.events.names))
+      if hasattr(ci_cs, 'pseudo_scc_debug'):
+        controlsState.debugText2 += " " + ci_cs.pseudo_scc_debug
     controlsState.longActiveUser = self.cruise_helper.longActiveUser
     controlsState.longActiveUserReady = self.cruise_helper.longActiveUserReady
     controlsState.cruiseButtonCounter = self.cruiseButtonCounter

@@ -69,6 +69,12 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       "../assets/offroad/icon_warning.png",
     },
     {
+      "PseudoScc",
+      "Pseudo SCC (non-SCC trim)",
+      "Control the stock cruise with SET/RES buttons: release the gas to set speed, follows the lead car by lowering the set speed (no braking).",
+      "../assets/offroad/icon_speed_limit.png",
+    },
+    {
       "EnableRadarTracks",
       "EnableRadarTracks",
       "Using RadarTracks instead of SCC data. SANTAFE2022HEV",

@@ -125,6 +125,7 @@ class CarState(CarStateBase):
       ret.cruiseState.available = cp_cruise.vl["SCC11"]["MainMode_ACC"] == 1
       # SCC가 없는 트림: 일반크루즈 메인램프로 인게이지
       self.cruise_lamp_m = self.CP.carFingerprint not in (HYBRID_CAR | EV_CAR) and cp.vl["EMS16"]["CRUISE_LAMP_M"] == 1
+      self.cruise_lamp_s = self.cruise_lamp_m and cp.vl["EMS16"]["CRUISE_LAMP_S"] == 1
       if self.cruise_lamp_m:
         ret.cruiseState.available = True
       ret.cruiseState.enabled = cp_cruise.vl["SCC12"]["ACCMode"] != 0
@@ -474,6 +475,7 @@ class CarState(CarStateBase):
         ("PV_AV_CAN", "EMS12"),
         ("CF_Ems_AclAct", "EMS16"),
         ("CRUISE_LAMP_M", "EMS16"),
+        ("CRUISE_LAMP_S", "EMS16"),
       ]
       checks += [
         ("EMS12", 100),

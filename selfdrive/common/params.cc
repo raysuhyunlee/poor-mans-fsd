@@ -306,6 +306,7 @@ std::unordered_map<std::string, uint32_t> keys = {
     { "EnableRadarTracks", PERSISTENT },
     { "EnableAutoEngage", PERSISTENT },
     { "SccConnectedBus2", PERSISTENT },
+    { "PseudoScc", PERSISTENT },
     { "TFollowSpeedRatio", PERSISTENT },
     { "TFollowGap1", PERSISTENT },
     { "TFollowGap2", PERSISTENT },

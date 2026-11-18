@@ -5,6 +5,7 @@ from common.realtime import DT_CTRL
 from opendbc.can.packer import CANPacker
 from selfdrive.car import apply_driver_steer_torque_limits
 from selfdrive.car.hyundai import hyundaicanfd, hyundaican
+from selfdrive.car.hyundai.pseudo_scc import PseudoScc
 from selfdrive.car.hyundai.values import HyundaiFlags, Buttons, CarControllerParams, CANFD_CAR, CAR, FEATURES, LEGACY_SAFETY_MODE_CAR
 import random
 from random import randint
@@ -76,6 +77,9 @@ class CarController:
     self.resume_wait_timer = 0
     self.button_alive = 0
     self.button_alive_frame = 0
+
+    # 비SCC 트림: 일반크루즈를 버튼으로 조작
+    self.pseudo_scc = PseudoScc(self.packer, self.car_fingerprint) if Params().get_bool("PseudoScc") and not CP.openpilotLongitudinalControl else None
 
   def update(self, CC, CS):
     actuators = CC.actuators
@@ -201,7 +205,9 @@ class CarController:
                                                 hud_control.leftLaneVisible, hud_control.rightLaneVisible,
                                                 left_lane_warning, right_lane_warning))
 
-      if not self.CP.openpilotLongitudinalControl:
+      if self.pseudo_scc is not None:
+        self.pseudo_scc.update(CC, CS, can_sends)
+      elif not self.CP.openpilotLongitudinalControl:
         if CC.cruiseControl.cancel:
           can_sends.append(hyundaican.create_clu11(self.packer, self.frame, CS.clu11, Buttons.CANCEL, self.CP.carFingerprint))
         elif CC.cruiseControl.resume:
