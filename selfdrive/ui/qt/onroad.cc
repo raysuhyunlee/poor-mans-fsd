@@ -5,7 +5,6 @@
 #include <QDebug>
 
 #include "selfdrive/common/timing.h"
-#include "selfdrive/ui/paint.h"
 #include "selfdrive/ui/qt/util.h"
 #ifdef ENABLE_MAPS
 #include "selfdrive/ui/qt/maps/map.h"
@@ -90,8 +89,7 @@ void OnroadWindow::updateState(const UIState &s) {
     } else if (alert.type == "controlsUnresponsivePermanent") {
       bgColor = bg_colors[STATUS_DISENGAGED];
     }
-    //alerts->updateAlert(alert, bgColor);
-    ui_update_alert(alert, bgColor);
+    alerts->updateAlert(alert, bgColor);
   }
 
   if (s.scene.map_on_left) {
@@ -136,8 +134,7 @@ void OnroadWindow::offroadTransition(bool offroad) {
   }
 #endif
 
-  //alerts->updateAlert({}, bg);
-  ui_update_alert({}, bg);
+  alerts->updateAlert({}, bg);
 
   // update stream type
   bool wide_cam = Hardware::TICI() && Params().getBool("EnableWideCamera");
@@ -223,8 +220,7 @@ ExperimentalButton::ExperimentalButton(QWidget *parent) : QPushButton(parent) {
   setCheckable(true);
 
   params = Params();
-  //engage_img = loadPixmap("../assets/img_chffr_wheel.png", { img_size, img_size });
-  engage_img = loadPixmap("../assets/img_apilot.png", { img_size, img_size });
+  engage_img = loadPixmap("../assets/img_chffr_wheel.png", {img_size, img_size});
   experimental_img = loadPixmap("../assets/img_experimental.svg", {img_size, img_size});
 
   QObject::connect(this, &QPushButton::toggled, [=](bool checked) {
@@ -251,13 +247,13 @@ void ExperimentalButton::paintEvent(QPaintEvent *event) {
   QPainter p(this);
   p.setRenderHint(QPainter::Antialiasing);
 
-  //QPoint center(btn_size / 2, btn_size / 2);
+  QPoint center(btn_size / 2, btn_size / 2);
   QPixmap img = isChecked() ? experimental_img : engage_img;
 
   p.setOpacity(1.0);
   p.setPen(Qt::NoPen);
-  //p.setBrush(QColor(0, 0, 0, 166));
-  //p.drawEllipse(center, btn_size / 2, btn_size / 2);
+  p.setBrush(QColor(0, 0, 0, 166));
+  p.drawEllipse(center, btn_size / 2, btn_size / 2);
   p.setOpacity(isDown() ? 0.8 : 1.0);
   p.drawPixmap((btn_size - img_size) / 2, (btn_size - img_size) / 2, img);
 }
@@ -510,7 +506,6 @@ void AnnotatedCameraWidget::initializeGL() {
   qInfo() << "OpenGL renderer:" << QString((const char*)glGetString(GL_RENDERER));
   qInfo() << "OpenGL language version:" << QString((const char*)glGetString(GL_SHADING_LANGUAGE_VERSION));
 
-  ui_nvg_init(uiState());
   prev_draw_t = millis_since_boot();
   setBackgroundColor(bg_colors[STATUS_DISENGAGED]);
 }
@@ -698,9 +693,9 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
       }
     }
 
-    if(s->show_mode == 0) drawLaneLines(painter, s);
+    drawLaneLines(painter, s);
 
-    if (s->show_mode == 0 && s->scene.longitudinal_control) {
+    if (s->scene.longitudinal_control) {
       auto lead_one = radar_state.getLeadOne();
       auto lead_two = radar_state.getLeadTwo();
       if (lead_one.getStatus()) {
@@ -711,11 +706,10 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
       }
     }
   }
-  if (s->show_mode == 0) drawHud(painter);
-  else ui_draw(s, width(), height());
+  drawHud(painter);
 
   // DMoji
-  if (s->show_dm_info==1 && !hideDM && (sm.rcv_frame("driverState") > s->scene.started_frame)) {
+  if (!hideDM && (sm.rcv_frame("driverState") > s->scene.started_frame)) {
     update_dmonitoring(s, sm["driverState"].getDriverState(), dm_fade_state);
     drawDriverState(painter, s);
   }
@@ -723,8 +717,6 @@ void AnnotatedCameraWidget::paintEvent(QPaintEvent *event) {
   double cur_draw_t = millis_since_boot();
   double dt = cur_draw_t - prev_draw_t;
   double fps = fps_filter.update(1. / dt * 1000);
-  extern int g_fps;
-  g_fps = fps;
   if (fps < 15) {
     LOGW("slow frame rate: %.2f fps", fps);
   }

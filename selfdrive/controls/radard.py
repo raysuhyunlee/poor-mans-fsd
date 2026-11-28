@@ -174,11 +174,9 @@ class RadarD():
     self.v_ego_hist = deque([0], maxlen=delay+1)
 
     self.ready = False
-    self.showRadarInfo = False
     self.mixRadarInfo = 0
 
   def update(self, sm, rr):
-    self.showRadarInfo = int(Params().get("ShowRadarInfo"))
     self.mixRadarInfo = int(Params().get("MixRadarInfo"))
 
     self.current_time = 1e-9*max(sm.logMonoTime.values())
@@ -255,20 +253,6 @@ class RadarD():
       radarState.leadOne = get_lead(self.v_ego, self.ready, clusters, leads_v3[0], model_v_ego, low_speed_override=True, mixRadarInfo=self.mixRadarInfo)
       radarState.leadTwo = get_lead(self.v_ego, self.ready, clusters, leads_v3[1], model_v_ego, low_speed_override=False, mixRadarInfo=self.mixRadarInfo)
 
-      if self.ready and self.showRadarInfo: #self.extended_radar_enabled and self.ready:
-        ll,lc,lr = get_path_adjacent_leads(self.v_ego, sm['modelV2'], sm['lateralPlan'].laneWidth, clusters)
-        #try:
-        #  if abs(sm['carState'].steeringAngleDeg) < 15 and radarState.leadOne.status and radarState.leadOne.modelProb > 0.5:
-        #    check_dist = interp(radarState.leadOne.dRel, LEAD_PLUS_ONE_MIN_REL_DIST_BP, LEAD_PLUS_ONE_MIN_REL_DIST_V)
-        #    lc = [l for l in lc if l["dRel"] > radarState.leadOne.dRel + check_dist and abs(l["yRel"] - radarState.leadOne.yRel) <= LEAD_PLUS_ONE_MAX_YREL_TO_LEAD]
-        #    if len(lc) > 0: # get the lead+1 car
-        #      radarState.leadOnePlus = self.lead_one_plus_lr.update(lc[0], use_v_lat=self.extended_radar_enabled)
-        #except AttributeError:
-        #  lc = []
-        #  self.lead_one_plus_lr.reset()
-        radarState.leadsLeft = list(ll)
-        radarState.leadsCenter = list(lc)
-        radarState.leadsRight = list(lr)
 
     return dat
 
