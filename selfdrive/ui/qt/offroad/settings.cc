@@ -75,6 +75,12 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       "../assets/offroad/icon_speed_limit.png",
     },
     {
+      "NNFFLite",
+      "NNFF Lite (lateral)",
+      "Applies steering friction compensation early using the model's planned lateral jerk, so steering reacts sooner entering and leaving curves. Torque control only. Reboot required.",
+      "../assets/offroad/icon_road.png",
+    },
+    {
       "EnableRadarTracks",
       "EnableRadarTracks",
       "Using RadarTracks instead of SCC data. SANTAFE2022HEV",
