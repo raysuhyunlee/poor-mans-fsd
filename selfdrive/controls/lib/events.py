@@ -408,7 +408,7 @@ EVENTS: Dict[int, Dict[str, Union[Alert, AlertCallbackType]]] = {
       "BRAKE!",
       "Risk of Collision",
       AlertStatus.critical, AlertSize.full,
-      Priority.HIGHEST, VisualAlert.fcw, AudibleAlert.stopStop, 2.),
+      Priority.HIGHEST, VisualAlert.fcw, AudibleAlert.warningSoft, 2.),
   },
 
   EventName.ldw: {
@@ -533,8 +533,7 @@ EVENTS: Dict[int, Dict[str, Union[Alert, AlertCallbackType]]] = {
       "Car Detected in Blindspot or RoadEdge",
       "",
       AlertStatus.userPrompt, AlertSize.none,
-      #Priority.LOW, VisualAlert.none, AudibleAlert.prompt, .1),
-      Priority.LOW, VisualAlert.none, AudibleAlert.bsdWarning, .1),
+      Priority.LOW, VisualAlert.none, AudibleAlert.prompt, .1),
   },
 
   EventName.laneChangeRoadEdge: {

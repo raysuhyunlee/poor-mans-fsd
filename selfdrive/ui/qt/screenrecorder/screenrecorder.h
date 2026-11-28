@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <QPainter>
 #include <QPushButton>
-#include <QSoundEffect>
 #include <thread>
 #include <chrono>
 
@@ -35,8 +34,6 @@ private:
   QColor recording_color;
   int frame;
 
-  QSoundEffect soundStart;
-  QSoundEffect soundStop;
 
   void applyColor();
 

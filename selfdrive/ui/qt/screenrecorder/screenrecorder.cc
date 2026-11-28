@@ -52,11 +52,7 @@ ScreenRecoder::ScreenRecoder(QWidget *parent) : QPushButton(parent)
   encoder = std::make_unique<OmxEncoder>(path.c_str(), dst_width, dst_height, UI_FREQ, 2*1024*1024, false, false);
 #endif
 
-  soundStart.setSource(QUrl::fromLocalFile("../assets/sounds/start_record.wav"));
-  soundStop.setSource(QUrl::fromLocalFile("../assets/sounds/stop_record.wav"));
 
-  soundStart.setVolume(0.5f);
-  soundStop.setVolume(0.5f);
 }
 
 ScreenRecoder::~ScreenRecoder() {
@@ -160,8 +156,6 @@ void ScreenRecoder::start(bool sound) {
 
   started = milliseconds();
 
-  if(sound)
-      soundStart.play();
 }
 
 #ifdef QCOM2
@@ -200,8 +194,6 @@ void ScreenRecoder::stop(bool sound) {
   system("killall -SIGINT screenrecord");
 #endif
 
-  if(sound)
-      soundStop.play();
   }
 }
 
