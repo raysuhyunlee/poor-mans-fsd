@@ -6,7 +6,8 @@
 
 install clones into /data/openpilot_new first and swaps it in only after the
 clone succeeds, so a failed download leaves the current install untouched.
-update discards local changes on the device and resets to the remote branch.
+update discards local changes on the device, resets to the remote branch and
+removes the prebuilt marker so the next boot rebuilds.
 """
 import argparse
 import subprocess
@@ -38,7 +39,7 @@ def install(args):
 def update(args):
   print(f"updating {args.ip} to origin/{args.branch}")
   ssh(args, f"set -e; cd /data/openpilot; git fetch --depth 1 origin {args.branch}; "
-            "git reset --hard FETCH_HEAD; git log -1 --oneline" + reboot_cmd(args))
+            "git reset --hard FETCH_HEAD; rm -f prebuilt; git log -1 --oneline" + reboot_cmd(args))
 
 
 def main():
