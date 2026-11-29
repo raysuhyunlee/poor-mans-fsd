@@ -257,8 +257,6 @@ class CarInterfaceBase(ABC):
     if not self.keepEngage and cs_out.gearShifter != GearShifter.drive and (extra_gears is None or
        cs_out.gearShifter not in extra_gears):
       events.add(EventName.wrongGear)
-    if cs_out.gearShifter in [GearShifter.park]:
-      events.add(EventName.wrongGear)
     if not self.keepEngage and cs_out.gearShifter == GearShifter.reverse:
       events.add(EventName.reverseGear)
     if not cs_out.cruiseState.available:
@@ -276,7 +274,7 @@ class CarInterfaceBase(ABC):
     if cs_out.brakeHoldActive and self.CP.openpilotLongitudinalControl:
       #events.add(EventName.brakeHold)
       pass
-    if cs_out.parkingBrake:
+    if not self.keepEngage and cs_out.parkingBrake:
       events.add(EventName.parkBrake)
     if cs_out.accFaulted:
       events.add(EventName.accFaulted)

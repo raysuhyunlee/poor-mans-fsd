@@ -648,8 +648,9 @@ class Controls:
 
     # Check which actuators can be enabled
     standstill = CS.vEgo <= max(self.CP.minSteerSpeed, MIN_LATERAL_CONTROL_SPEED) or CS.standstill
-    CC.latEnabled = True if self.active and CS.gearShifter in [GearShifter.drive] else False
-    CC.longEnabled = True if self.enabled and CS.gearShifter in [GearShifter.drive] else False
+    in_drive = CS.gearShifter in [GearShifter.drive] and not CS.parkingBrake
+    CC.latEnabled = True if self.active and in_drive else False
+    CC.longEnabled = True if self.enabled and in_drive else False
     CC.latActive = self.active and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
                    (not standstill or self.joystick_mode) and CC.latEnabled
     #CC.longActive = self.active and not self.events.any(ET.OVERRIDE_LONGITUDINAL) and self.CP.openpilotLongitudinalControl
