@@ -129,6 +129,8 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     stopStop @127; #ajouatom
     audioLaneChange @128; #ajouatom
     audioTurn @129; #ajouatom
+    leadBrakePrompt @130;
+    leadTooClose @131;
     radarCanErrorDEPRECATED @15;
     communityFeatureDisallowedDEPRECATED @62;
     radarCommIssueDEPRECATED @67;

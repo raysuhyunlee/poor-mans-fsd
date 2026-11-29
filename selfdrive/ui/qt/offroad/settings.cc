@@ -69,6 +69,12 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       "../assets/offroad/icon_warning.png",
     },
     {
+      "LeadAlert",
+      "Lead Vehicle Alert",
+      "Sounds when the lead car is too close. If you are not watching the road, also prompts when it is time to start braking.",
+      "../assets/offroad/icon_warning.png",
+    },
+    {
       "PseudoScc",
       "Pseudo SCC (non-SCC trim)",
       "Control the stock cruise with SET/RES buttons: release the gas to set speed, follows the lead car by lowering the set speed (no braking).",
@@ -705,7 +711,7 @@ CommunityPanel::CommunityPanel(QWidget* parent) : QWidget(parent) {
   toggleLayout->addWidget(new CValueControl("MaxAngleFrames", "MaxAngleFrames(89)", "89:기본, 스티어계기판에러시 85~87", "../assets/offroad/icon_road.png", 80, 100, 1));
   toggleLayout->addWidget(new CValueControl("SoftHoldMode", "SoftHold(1)", "0:Not used,1:Use,2: with SCC(단,사이드가 걸리는 차량이 있음)", "../assets/offroad/icon_road.png", 0, 2, 1));
   toggleLayout->addWidget(horizontal_line());
-  toggleLayout->addWidget(new CValueControl("ShowDmInfo", "Driver Monitoring", "0,1: Enable, -1: Disable (Reboot)", "../assets/offroad/icon_shell.png", -1, 1, 1));
+  toggleLayout->addWidget(new ParamControl("DriverMonitoring", "Driver Monitoring", "Reboot required.", "../assets/offroad/icon_shell.png", this));
 
 }
 

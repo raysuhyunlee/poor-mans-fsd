@@ -30,6 +30,7 @@ from selfdrive.locationd.calibrationd import Calibration
 from selfdrive.hardware import HARDWARE, TICI, EON
 from selfdrive.manager.process_config import managed_processes
 from selfdrive.controls.lib.cruise_helper import CruiseHelper
+from selfdrive.controls.lib.lead_alert import LeadAlert
 
 GearShifter = car.CarState.GearShifter
 
@@ -157,6 +158,7 @@ class Controls:
     self.CC = car.CarControl.new_message()
     self.CS_prev = car.CarState.new_message()
     self.AM = AlertManager()
+    self.lead_alert = LeadAlert() if self.params.get_bool("LeadAlert") else None
     self.events = Events()
 
     self.LoC = LongControl(self.CP)
@@ -434,6 +436,11 @@ class Controls:
     planner_fcw = self.sm['longitudinalPlan'].fcw and self.enabled
     if planner_fcw or model_fcw:
       self.events.add(EventName.fcw)
+
+    if self.lead_alert is not None:
+      lead_event = self.lead_alert.update(CS, self.sm['radarState'].leadOne, self.sm['driverMonitoringState'])
+      if lead_event is not None:
+        self.events.add(lead_event)
 
     if TICI:
       for m in messaging.drain_sock(self.log_sock, wait_for_one=False):

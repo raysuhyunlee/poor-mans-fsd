@@ -7,13 +7,8 @@ from selfdrive.manager.process import PythonProcess, NativeProcess, DaemonProces
 
 WEBCAM = os.getenv("USE_WEBCAM") is not None
 
-#dp_dm = Params().get_bool('ShowDmInfo')
-dp_dm_str = Params().get("ShowDmInfo", encoding="utf8")
-if dp_dm_str:
-  dp_dm = int(dp_dm_str) >= 0
-else:
-  dp_dm = True
-  Params().put("ShowDmInfo", "1")
+# process_config is imported before manager writes defaults, so treat a missing key as enabled
+dp_dm = Params().get("DriverMonitoring") != b"0"
 
 def isdriverview(started: bool, params: Params, CP: car.CarParams) -> bool:
   return dp_dm and params.get_bool("IsDriverViewEnabled")  # type: ignore

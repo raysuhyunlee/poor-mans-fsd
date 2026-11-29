@@ -411,6 +411,22 @@ EVENTS: Dict[int, Dict[str, Union[Alert, AlertCallbackType]]] = {
       Priority.HIGHEST, VisualAlert.fcw, AudibleAlert.warningSoft, 2.),
   },
 
+  EventName.leadTooClose: {
+    ET.PERMANENT: Alert(
+      "TOO CLOSE",
+      "Increase Following Distance",
+      AlertStatus.userPrompt, AlertSize.mid,
+      Priority.HIGH, VisualAlert.fcw, AudibleAlert.warningSoft, 2.),
+  },
+
+  EventName.leadBrakePrompt: {
+    ET.PERMANENT: Alert(
+      "Watch the Road",
+      "Lead Vehicle Slowing",
+      AlertStatus.userPrompt, AlertSize.mid,
+      Priority.MID, VisualAlert.none, AudibleAlert.prompt, 2.),
+  },
+
   EventName.ldw: {
     ET.PERMANENT: Alert(
       "Lane Departure Detected",
