@@ -58,7 +58,6 @@ class CruiseHelper:
     self.curve_speed_last = 255
     self.longActiveUser = 0
     self.preBrakePressed = False
-    self.preGasPressedMax = 0.0
     self.gasPressedCount = 0
     self.position_x = 1000.0
     self.position_y = 300.0
@@ -123,9 +122,7 @@ class CruiseHelper:
     self.autoNaviSpeedSafetyFactor = float(Params().get("AutoNaviSpeedSafetyFactor"))*0.01
     self.autoRoadLimitCtrl = int(Params().get("AutoRoadLimitCtrl", encoding="utf8"))
     self.autoResumeFromGasSpeed = float(int(Params().get("AutoResumeFromGasSpeed", encoding="utf8")))
-    self.autoResumeFromGas = int(Params().get("AutoResumeFromGas", encoding="utf8"))
     self.autoResumeFromBrakeRelease = Params().get_bool("AutoResumeFromBrakeRelease")
-    self.autoSyncCruiseSpeedMax = int(Params().get("AutoSyncCruiseSpeedMax"))
     self.autoResumeFromBrakeReleaseDist = float(int(Params().get("AutoResumeFromBrakeReleaseDist", encoding="utf8")))
     self.autoResumeFromBrakeReleaseLeadCar = Params().get_bool("AutoResumeFromBrakeReleaseLeadCar")
     self.autoResumeFromBrakeCarSpeed = float(int(Params().get("AutoResumeFromBrakeCarSpeed", encoding="utf8")))
@@ -135,7 +132,6 @@ class CruiseHelper:
     self.autoSpeedAdjustWithLeadCar = float(int(Params().get("AutoSpeedAdjustWithLeadCar", encoding="utf8"))) / 1.
     self.cruiseButtonMode = int(Params().get("CruiseButtonMode"))
     self.cruiseSpeedUnit = int(Params().get("CruiseSpeedUnit"))
-    self.autoResumeFromGasSpeedMode = int(Params().get("AutoResumeFromGasSpeedMode"))
     self.initMyDrivingMode = int(Params().get("InitMyDrivingMode"))
     self.myDrivingMode = self.initMyDrivingMode if self.initMyDrivingMode < 5 else 3
     mySafeModeFactor = float(int(Params().get("MySafeModeFactor", encoding="utf8"))) / 100.
@@ -169,10 +165,8 @@ class CruiseHelper:
       elif self.update_params_count == 3:
         self.autoResumeFromGasSpeed = float(int(Params().get("AutoResumeFromGasSpeed", encoding="utf8")))
       elif self.update_params_count == 4:
-        self.autoResumeFromGas = int(Params().get("AutoResumeFromGas", encoding="utf8"))
         self.autoResumeFromBrakeRelease = Params().get_bool("AutoResumeFromBrakeRelease")
       elif self.update_params_count == 5:
-        self.autoSyncCruiseSpeedMax = int(Params().get("AutoSyncCruiseSpeedMax"))
         self.autoResumeFromBrakeReleaseDist = float(int(Params().get("AutoResumeFromBrakeReleaseDist", encoding="utf8")))
       elif self.update_params_count == 6:
         self.autoResumeFromBrakeReleaseLeadCar = Params().get_bool("AutoResumeFromBrakeReleaseLeadCar")
@@ -188,7 +182,6 @@ class CruiseHelper:
       elif self.update_params_count == 10:
         self.cruiseButtonMode = int(Params().get("CruiseButtonMode"))
         self.cruiseSpeedUnit = int(Params().get("CruiseSpeedUnit"))
-        self.autoResumeFromGasSpeedMode = int(Params().get("AutoResumeFromGasSpeedMode"))
       elif self.update_params_count == 11:
         #self.myDrivingMode = int(Params().get("InitMyDrivingMode")) #초기에 한번만 읽어옴...
         mySafeModeFactor = float(int(Params().get("MySafeModeFactor", encoding="utf8"))) / 100.
@@ -518,92 +511,35 @@ class CruiseHelper:
 
   ######################
   # Gas(엑셀) 밟고 있거나, 놓는 시점
-    #### CruiseOFF상태이면
-      #  1. 가속페달 CruiseON (autoResumeFromGas) & 신호적색아님 & (autoResumeFromGasSpeed보다 빠거나 60%이상 밟으면
+    #### 엑셀로는 크루즈를 켜거나 설정속도를 바꾸지 않음
     #### CruiseON상태이면
       #  1. softHold상태: cruiseOFF: 엑셀로 밟으면 크루즈해제
-      #  2. 신호감지감속중: cruiseOFF: 신호감지감속이 맘에 안드는 상태, 가속페달을 밟으면 해제
-      #  3. 저속주행: cruiseOFF(autoResumeFromGasSpeed 이하): 조건(autoCancelFromGasMode)에 따라 선행차의 유무에 따라 크루즈 해제
-      #  4. 설정속도보다 느림 & 커브 & 선행차30M이내: 크루즈속도 현재속도셋
-      #  5. 페달을 0.6초이내 뗀경우: 속도증가 autoSyncCruiseSpeedMax까지: 가속페달로 속도를 증가시킴
-      #  6. 크루즈속도보다 높을때: 크루즈속도 현재속도셋 : autoSyncCruiseSpeedMax까지
+      #  2. 저속주행: cruiseOFF(autoResumeFromGasSpeed 이하): 조건(autoCancelFromGasMode)에 따라 선행차의 유무에 따라 크루즈 해제
+      #  3. 신호감지감속중: cruiseOFF: 신호감지감속이 맘에 안드는 상태, 가속페달을 밟으면 해제
   #####################
-  def check_gas_cruise_on(self, CS, v_cruise_kph):
+  def check_gas_cruise_off(self, CS, v_cruise_kph):
     longActiveUser = self.longActiveUser
-    resume_cond = abs(CS.steeringAngleDeg) < 20 # and not CS.steeringPressed
 
     # softHold상태: cruiseOFF: 엑셀로 밟으면 크루즈해제
     if self.xState == XState.softHold:
       longActiveUser = -2
-    #  페달을 0.6초이내 뗀경우: 속도증가 autoSyncCruiseSpeedMax까지: 가속페달로 속도를 증가시킴
-    elif self.gasPressedCount * DT_CTRL < 0.6:
-      if not CS.gasPressed  and self.preGasPressedMax > 0.03:
-        if longActiveUser <= 0:
-          if self.autoResumeFromGas > 1:
-            if self.auto_cruise_control:
-              longActiveUser = 3
-            v_cruise_kph = self.v_ego_kph_set  # 현재속도로 세트~
-        elif v_cruise_kph > self.autoResumeFromGasSpeed + 5.0 and v_cruise_kph < self.autoSyncCruiseSpeedMax:  
-          v_cruise_kph = self.v_cruise_speed_up(v_cruise_kph, self.roadSpeed)
-          if self.autoSyncCruiseSpeedMax > 0 and v_cruise_kph > self.autoSyncCruiseSpeedMax:
-            v_cruise_kph = self.autoSyncCruiseSpeedMax
-    
-    #  (autoResumeFromGasSpeed보다 빠거나 60%이상 밟으면
-    #    - autoResumeFromGasSpeedMode에 따라 속도 설정(기존속도, 현재속도)
-    elif longActiveUser <= 0:
-      if self.autoResumeFromGas > 0 and (self.trafficState % 10) != 1 and self.auto_cruise_control: ## 적색신호에서는 엑셀크루즈ON 안함.: 급정거 발생우려
-        if ((resume_cond and (self.v_ego_kph >= self.autoResumeFromGasSpeed)) or CS.gas >= 0.6):
-          longActiveUser = 3
-          if self.preGasPressedMax >= 0.6: # 60%이상 GAS를 밟으면.. 기존속도..
-            v_cruise_kph = self.v_cruise_kph_backup 
-          elif self.autoResumeFromGasSpeedMode == 0: #현재속도로 세트
-            v_cruise_kph = self.v_ego_kph_set  # 현재속도로 세트~
-          elif self.autoResumeFromGasSpeedMode == 1:   #기존속도
-              v_cruise_kph = self.v_cruise_kph_backup 
-          elif self.autoResumeFromGasSpeedMode == 2:   #레이더가 검출될때만 기존속도..
-            if 60 > self.dRel > 0:
-              if self.leadCarSpeed  < self.v_ego_kph_set:
-                v_cruise_kph = self.v_ego_kph_set
-              else:
-                v_cruise_kph = self.v_cruise_kph_backup 
-            else:
-              v_cruise_kph = self.v_ego_kph_set  # 현재속도로 세트~
-          elif self.autoResumeFromGasSpeedMode == 3: # 60M이상 직선도로일때 기존속도. 1초이상 페달밟음.
-            if self.xStop > 60.0 and self.gasPressedCount * DT_CTRL > 1.0: 
-              if 60 > self.dRel > 0:
-                if self.leadCarSpeed  < self.v_ego_kph_set:
-                  v_cruise_kph = self.v_ego_kph_set
-                else:
-                  v_cruise_kph = self.v_cruise_kph_backup 
-              else:
-                v_cruise_kph = self.v_cruise_kph_backup 
-            else:
-              v_cruise_kph = self.v_ego_kph_set  # 현재속도로 세트~
-    else:
-      if self.autoCancelFromGasMode == 0: #[엑셀크루즈OFF:모드]
-        pass #현재상태유지..
-      elif longActiveUser > 0:
-        #  2. 저속주행: cruiseOFF(autoResumeFromGasSpeed 이하): 조건(autoCancelFromGasMode)에 따라 선행차의 유무에 따라 크루즈 해제
-        if self.v_ego_kph < self.autoResumeFromGasSpeed:
-          #v_cruise_kph = self.v_ego_kph_set
-          if self.autoCancelFromGasMode == 1:
-            longActiveUser = -2
-          elif self.autoCancelFromGasMode == 2 and self.dRel==0 or self.dRel > 80: # mode:2일때는 선행차가 없을때만
-            longActiveUser = -2
-        #  3. 신호감지감속중: cruiseOFF: 신호감지감속이 맘에 안드는 상태, 가속페달을 밟으면 해제
-        elif self.xState in [XState.e2eStop, XState.e2eCruise, XState.e2eCruisePrepare] and self.v_ego_kph < v_cruise_kph and (self.trafficState % 10) == 1:
-          #v_cruise_kph = self.v_ego_kph_set
+    # 0.6초 이상 밟은 경우에만
+    elif self.gasPressedCount * DT_CTRL >= 0.6 and longActiveUser > 0 and self.autoCancelFromGasMode != 0: #[엑셀크루즈OFF:모드]
+      #  2. 저속주행: cruiseOFF(autoResumeFromGasSpeed 이하): 조건(autoCancelFromGasMode)에 따라 선행차의 유무에 따라 크루즈 해제
+      if self.v_ego_kph < self.autoResumeFromGasSpeed:
+        if self.autoCancelFromGasMode == 1:
           longActiveUser = -2
-      
+        elif self.autoCancelFromGasMode == 2 and self.dRel==0 or self.dRel > 80: # mode:2일때는 선행차가 없을때만
+          longActiveUser = -2
+      #  3. 신호감지감속중: cruiseOFF: 신호감지감속이 맘에 안드는 상태, 가속페달을 밟으면 해제
+      elif self.xState in [XState.e2eStop, XState.e2eCruise, XState.e2eCruisePrepare] and self.v_ego_kph < v_cruise_kph and (self.trafficState % 10) == 1:
+        longActiveUser = -2
+
     # 앞차를 추월하기 위해 가속한경우, 앞차와의 거리가 감속가능한 거리가 아닌경우 크루즈OFF: 급격한 감속충격을 막기 위해.. (시험해야함)
     if 0 < self.dRel < CS.vEgo * 0.8 and self.autoCancelFromGasMode != 0: # 급정거 t_follow 를 0.8로 가정..
       longActiveUser = -2
-    #  6. 크루즈속도보다 높을때: 크루즈속도 현재속도셋 : autoSyncCruiseSpeedMax까지
-    if self.v_ego_kph_set > v_cruise_kph and self.autoSyncCruiseSpeedMax > self.autoResumeFromGasSpeed:
-      if self.autoResumeFromGasSpeed < self.v_ego_kph_set: # < self.autoSyncCruiseSpeedMax: # 오토크루즈 ON속도보다 높고, 130키로보다 작을때만 싱크
-        v_cruise_kph = self.v_ego_kph_set if self.v_ego_kph_set < self.autoSyncCruiseSpeedMax else self.autoSyncCruiseSpeedMax
 
-    return longActiveUser, v_cruise_kph
+    return longActiveUser
 
 
   #########################
@@ -863,9 +799,9 @@ class CruiseHelper:
         longActiveUser = -2
         self.longActiveUserReady, v_cruise_kph = self.check_brake_cruise_on(CS, v_cruise_kph)
       elif CS.gasPressed:  
-        self.longActiveUserReady, v_cruise_kph = self.check_gas_cruise_on(CS, v_cruise_kph)
+        self.longActiveUserReady = self.check_gas_cruise_off(CS, v_cruise_kph)
       elif not CS.gasPressed and self.gasPressedCount > 0:
-        longActiveUser,v_cruise_kph = self.check_gas_cruise_on(CS, v_cruise_kph)
+        longActiveUser = self.check_gas_cruise_off(CS, v_cruise_kph)
       elif not brakePressed and self.preBrakePressed:
         longActiveUser,v_cruise_kph = self.check_brake_cruise_on(CS, v_cruise_kph)
       elif self.userCruisePaused:
@@ -938,11 +874,7 @@ class CruiseHelper:
     if CS.gasPressed:
       self.gasPressedFrame = self.frame
       self.gasPressedCount += 1
-      if CS.gas > self.preGasPressedMax:
-        self.preGasPressedMax = CS.gas
-      #controls.debugText1 = 'GAS: {:3.1f}/{:3.1f}={:3.1f}'.format(CS.gas*100., self.preGasPressedMax*100., self.gasPressedCount * DT_CTRL)
     else:
-      self.preGasPressedMax = 0.0
       self.gasPressedCount = 0
     return v_cruise_kph
 

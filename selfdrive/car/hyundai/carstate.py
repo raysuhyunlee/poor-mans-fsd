@@ -40,6 +40,11 @@ class CarState(CarStateBase):
     self.brake_error = False
     self.buttons_counter = 0
 
+    # TEST(cruise set): 설정속도 신호 확인용, 테스트 후 삭제
+    self.cruise_set_prev = None
+    self.cruise_set_frames = 0
+    self.cruise_set_text = ""
+
     self.cruise_info = {}
 
     # On some cars, CLU15->CF_Clu_VehicleSpeed can oscillate faster than the dash updates. Sample at 5 Hz
@@ -221,6 +226,16 @@ class CarState(CarStateBase):
     self.prev_cruise_buttons = self.cruise_buttons[-1]
     self.cruise_buttons.extend(cp.vl_all["CLU11"]["CF_Clu_CruiseSwState"])
     self.main_buttons.extend(cp.vl_all["CLU11"]["CF_Clu_CruiseSwMain"])
+
+    # TEST(cruise set): 값/램프가 바뀌거나 버튼을 누르면 3초간 화면 중앙에 표시, 테스트 후 삭제
+    if self.CP.carFingerprint in FEATURES["use_cluster_gears"]:
+      cruise_set = (int(cp.vl["LVR12"]["CF_Lvr_CruiseSet"]), bool(getattr(self, "cruise_lamp_s", False)))
+      if cruise_set != self.cruise_set_prev or self.cruise_buttons[-1] != Buttons.NONE:
+        self.cruise_set_frames = int(3. / DT_CTRL)
+      self.cruise_set_prev = cruise_set
+      self.cruise_set_frames = max(self.cruise_set_frames - 1, 0)
+      self.cruise_set_text = "SET {} ({})".format(cruise_set[0], "ON" if cruise_set[1] else "OFF") if self.cruise_set_frames > 0 else ""
+
     self.mdps12 = copy.copy(cp.vl["MDPS12"])
     tpms_unit = cp.vl["TPMS11"]["UNIT"] * 0.725 if int(cp.vl["TPMS11"]["UNIT"]) > 0 else 1.
     ret.tpms.fl = tpms_unit * cp.vl["TPMS11"]["PRESSURE_FL"]
@@ -484,6 +499,9 @@ class CarState(CarStateBase):
 
     if CP.carFingerprint in FEATURES["use_cluster_gears"]:
       signals.append(("CF_Clu_Gear", "CLU15"))
+      # TEST(cruise set): 테스트 후 삭제 (주기 0: 메시지가 없어도 CAN 에러를 내지 않음)
+      signals.append(("CF_Lvr_CruiseSet", "LVR12"))
+      checks.append(("LVR12", 0))
     elif CP.carFingerprint in FEATURES["use_tcu_gears"]:
       signals.append(("CUR_GR", "TCU12"))
       checks.append(("TCU12", 100))

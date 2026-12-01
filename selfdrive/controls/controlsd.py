@@ -916,11 +916,16 @@ class Controls:
     controlsState.longControlState = self.LoC.long_control_state
     #C2#controlsState.vPid = float(self.LoC.v_pid)
     controlsState.vCruise = float(self.cruise_helper.v_cruise_kph_apply) #if self.CP.openpilotLongitudinalControl else float(self.v_cruise_kph)
-    controlsState.vCruiseCluster = float(self.v_cruise_helper.v_cruise_cluster_kph)
+    # pseudo SCC: 화면의 MAX는 운전자가 버튼으로 설정한 속도, 설정 전에는 "–"
+    pseudo_scc_kph = getattr(self.CI.CS, 'pseudo_scc_kph', None)
+    if pseudo_scc_kph is None:
+      controlsState.vCruiseCluster = float(self.v_cruise_helper.v_cruise_cluster_kph)
+    else:
+      controlsState.vCruiseCluster = float(pseudo_scc_kph if pseudo_scc_kph > 0 else 255)
     controlsState.vCruiseOut = self.cruise_helper.v_cruise_kph_apply #min(self.pcmLongSpeed, self.cruise_helper.v_cruise_kph_apply)
 
     #ajouatom
-    controlsState.debugText1 = self.debugText1
+    controlsState.debugText1 = getattr(self.CI.CS, 'cruise_set_text', '')  # TEST(cruise set): 테스트 후 self.debugText1로 복원
     #self.debugText2 = self.LoC.debugLoCText
     #self.debugText2 = self.LaC.latDebugText
     controlsState.debugText2 = self.debugText2
