@@ -69,12 +69,6 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       "../assets/offroad/icon_warning.png",
     },
     {
-      "LeadAlert",
-      "Lead Vehicle Alert",
-      "Sounds when the lead car is too close. If you are not watching the road, also prompts when it is time to start braking.",
-      "../assets/offroad/icon_warning.png",
-    },
-    {
       "PseudoScc",
       "Pseudo SCC (non-SCC trim)",
       "Control the stock cruise with SET/RES buttons: press SET/RES yourself to start and to change the max speed. Follows the lead car by lowering the set speed (no braking).",
@@ -536,6 +530,7 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
     {tr("Software"), new SoftwarePanel(this)},
     {tr("Cruise"), new CruisePanel(this)},
     {tr("Tuning"), new TuningPanel(this)},
+    {tr("Alert"), new LeadAlertPanel(this)},
     {tr("ETC"), new CommunityPanel(this)},
   };
 
@@ -545,7 +540,7 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
   //QObject::connect(map_panel, &MapPanel::closeSettings, this, &SettingsWindow::closeSettings);
 #endif
 
-  const int padding = panels.size() > 3 ? 25 : 35;
+  const int padding = panels.size() > 7 ? 18 : panels.size() > 3 ? 25 : 35;
 
   nav_btns = new QButtonGroup(this);
   for (auto &[name, panel] : panels) {
@@ -713,6 +708,19 @@ CommunityPanel::CommunityPanel(QWidget* parent) : QWidget(parent) {
   toggleLayout->addWidget(horizontal_line());
   toggleLayout->addWidget(new ParamControl("DriverMonitoring", "Driver Monitoring", "Reboot required.", "../assets/offroad/icon_shell.png", this));
 
+}
+
+LeadAlertPanel::LeadAlertPanel(QWidget* parent) : ListWidget(parent) {
+  const QString icon = "../assets/offroad/icon_warning.png";
+  addItem(new ParamControl("LeadAlert", "Lead Vehicle Alert",
+    "Sounds when the lead car is too close or it is time to start braking. Triggers earlier when you are not watching the road. Reboot required.", icon, this));
+  addItem(new CValueControl("LeadAlertMinSpeed", "Min speed (18 km/h)", "No alerts below this speed.", icon, 0, 80, 2));
+  addItem(new CValueControl("LeadAlertCloseTtc", "TOO CLOSE: Time to collision (3.0 s, x0.1)", "Alert when the lead car would be reached within this time at the current closing speed.", icon, 10, 60, 1));
+  addItem(new CValueControl("LeadAlertCloseDecel", "TOO CLOSE: Required decel (3.5 m/s², x0.1)", "Alert when stopping 4 m behind the lead car would need more deceleration than this.", icon, 10, 80, 1));
+  addItem(new CValueControl("LeadAlertHeadway", "TOO CLOSE: Following time (0.8 s, x0.1)", "Alert when the gap to the lead car is shorter than this many seconds of travel. 0: off.", icon, 0, 20, 1));
+  addItem(new CValueControl("LeadAlertPromptTtc", "BRAKE PROMPT: Time to collision (4.0 s, x0.1)", "Prompt to start braking within this time to the lead car.", icon, 10, 80, 1));
+  addItem(new CValueControl("LeadAlertPromptDecel", "BRAKE PROMPT: Required decel (1.5 m/s², x0.1)", "Prompt when stopping 4 m behind the lead car would need more deceleration than this.", icon, 5, 50, 1));
+  addItem(new CValueControl("LeadAlertDistractedScale", "Not watching the road (150%)", "Times are multiplied and decels divided by this ratio when you are not watching the road.", icon, 100, 300, 10));
 }
 
 TuningPanel::TuningPanel(QWidget* parent) : QWidget(parent) {

@@ -1,18 +1,23 @@
 from cereal import car
+from common.conversions import Conversions as CV
+from common.params import Params
 
 EventName = car.CarEvent.EventName
 
-MIN_SPEED = 5.          # m/s, no alerts below ~18 km/h
-MIN_MODEL_PROB = 0.5
 STOP_GAP = 4.           # m, gap to keep when matching lead speed
 
-# "start braking" (prompt, only when not watching the road)
-PROMPT_TTC = 4.0        # s
-PROMPT_DECEL = 1.5      # m/s^2 required to avoid closing below STOP_GAP
-
-# "too close" (warningSoft)
-CLOSE_TTC = 2.5         # s
-CLOSE_DECEL = 3.5       # m/s^2
+# param name -> (default, scale to SI). Editable in Settings > Alert, reloaded every second.
+PARAMS = {
+  "LeadAlertMinSpeed": (18, CV.KPH_TO_MS),    # km/h
+  "LeadAlertCloseTtc": (30, 0.1),             # s, "too close" (warningSoft)
+  "LeadAlertCloseDecel": (35, 0.1),           # m/s^2 required to stop STOP_GAP behind the lead
+  "LeadAlertHeadway": (8, 0.1),               # s of travel to the lead, 0 disables
+  "LeadAlertPromptTtc": (40, 0.1),            # s, "start braking" (prompt)
+  "LeadAlertPromptDecel": (15, 0.1),          # m/s^2
+  "LeadAlertDistractedScale": (150, 0.01),    # trigger earlier when not watching the road
+}
+MIN_MODEL_PROB = 0.5
+RELOAD_FRAMES = 100     # 1 s at 100 Hz
 
 ON_FRAMES = 10          # 0.1 s at 100 Hz
 OFF_FRAMES = 100        # 1 s hysteresis so the sound doesn't chatter
@@ -24,23 +29,39 @@ class LeadAlert:
     self.close_cnt = 0
     self.prompt_active = False
     self.close_active = False
+    self.params = Params()
+    self.frame = 0
+    self.p = {k: d * scale for k, (d, scale) in PARAMS.items()}
+
+  def _load_params(self):
+    for k, (d, scale) in PARAMS.items():
+      try:
+        self.p[k] = int(self.params.get(k, encoding="utf8")) * scale
+      except (TypeError, ValueError):
+        self.p[k] = d * scale
 
   @staticmethod
   def _attentive(dm):
     return dm.faceDetected and not dm.isDistracted
 
   def update(self, CS, lead, dm):
+    if self.frame % RELOAD_FRAMES == 0:
+      self._load_params()
+    self.frame += 1
+    p = self.p
+
     prompt = close = False
-    if CS.vEgo > MIN_SPEED and lead.status and lead.modelProb > MIN_MODEL_PROB and \
-       not CS.brakePressed and not CS.gasPressed:
+    if CS.vEgo > max(p["LeadAlertMinSpeed"], 0.1) and lead.status and lead.modelProb > MIN_MODEL_PROB:
+      k = 1. if self._attentive(dm) else max(p["LeadAlertDistractedScale"], 1.)
       d = max(lead.dRel, 0.1)
       closing = max(CS.vEgo - lead.vLead, 0.)
       ttc = d / closing if closing > 0.1 else 1e3
       a_req = closing ** 2 / (2. * max(d - STOP_GAP, 0.1)) if closing > 0. else 0.
+      headway = d / CS.vEgo
 
-      close = ttc < CLOSE_TTC or a_req > CLOSE_DECEL
-      if not self._attentive(dm):
-        prompt = ttc < PROMPT_TTC or a_req > PROMPT_DECEL
+      close = ttc < p["LeadAlertCloseTtc"] * k or a_req > p["LeadAlertCloseDecel"] / k or \
+              headway < p["LeadAlertHeadway"] * k
+      prompt = ttc < p["LeadAlertPromptTtc"] * k or a_req > p["LeadAlertPromptDecel"] / k
 
     self.close_active, self.close_cnt = self._hyst(close, self.close_active, self.close_cnt)
     self.prompt_active, self.prompt_cnt = self._hyst(prompt, self.prompt_active, self.prompt_cnt)

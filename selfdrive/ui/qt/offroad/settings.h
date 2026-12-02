@@ -119,6 +119,13 @@ signals:
 
 };
 
+class LeadAlertPanel : public ListWidget {
+  Q_OBJECT
+
+public:
+  explicit LeadAlertPanel(QWidget* parent = nullptr);
+};
+
 class CommunityPanel : public QWidget {
     Q_OBJECT
 
