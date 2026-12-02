@@ -473,13 +473,6 @@ void AnnotatedCameraWidget::drawHud(QPainter &p) {
   configFont(p, "Inter", 66, "Regular");
   drawText(p, rect().center().x(), 290, speedUnit, 200);
 
-  // TEST(cruise set): remove after testing
-  QString cruise_set_text = QString::fromUtf8((*uiState()->sm)["controlsState"].getControlsState().getDebugText1().cStr());
-  if (!cruise_set_text.isEmpty()) {
-    configFont(p, "Inter", 150, "Bold");
-    drawText(p, rect().center().x(), rect().center().y(), cruise_set_text);
-  }
-
   p.restore();
 }
 

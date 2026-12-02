@@ -925,7 +925,7 @@ class Controls:
     controlsState.vCruiseOut = self.cruise_helper.v_cruise_kph_apply #min(self.pcmLongSpeed, self.cruise_helper.v_cruise_kph_apply)
 
     #ajouatom
-    controlsState.debugText1 = getattr(self.CI.CS, 'cruise_set_text', '')  # TEST(cruise set): 테스트 후 self.debugText1로 복원
+    controlsState.debugText1 = self.debugText1
     #self.debugText2 = self.LoC.debugLoCText
     #self.debugText2 = self.LaC.latDebugText
     controlsState.debugText2 = self.debugText2

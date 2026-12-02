@@ -207,7 +207,8 @@ class CarController:
 
       if self.pseudo_scc is not None:
         self.pseudo_scc.update(CC, CS, can_sends)
-      elif not self.CP.openpilotLongitudinalControl:
+      elif not self.CP.openpilotLongitudinalControl and not getattr(CS, 'cruise_lamp_m', False):
+        # 일반크루즈 사용중엔 SCC용 버튼 조작을 하지 않음 (RES+가 설정속도를 계속 올림)
         if CC.cruiseControl.cancel:
           can_sends.append(hyundaican.create_clu11(self.packer, self.frame, CS.clu11, Buttons.CANCEL, self.CP.carFingerprint))
         elif CC.cruiseControl.resume:
