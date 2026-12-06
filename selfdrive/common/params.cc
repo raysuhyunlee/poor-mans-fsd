@@ -296,7 +296,6 @@ std::unordered_map<std::string, uint32_t> keys = {
     { "LeadAlertHeadway", PERSISTENT },
     { "LeadAlertPromptTtc", PERSISTENT },
     { "LeadAlertPromptDecel", PERSISTENT },
-    { "LeadAlertDistractedScale", PERSISTENT },
     { "UseLaneLineSpeed", PERSISTENT },
     { "PathOffset", PERSISTENT },
     { "PathCostApply", PERSISTENT },

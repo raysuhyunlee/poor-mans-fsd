@@ -123,7 +123,6 @@ def manager_init() -> None:
     ("LeadAlertHeadway", "8"),
     ("LeadAlertPromptTtc", "40"),
     ("LeadAlertPromptDecel", "15"),
-    ("LeadAlertDistractedScale", "150"),
     ("UseLaneLineSpeed", "0"),    
     ("PathOffset", "0"),  
     ("PathCostApply", "100"),

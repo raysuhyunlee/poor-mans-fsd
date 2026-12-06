@@ -438,7 +438,8 @@ class Controls:
       self.events.add(EventName.fcw)
 
     if self.lead_alert is not None:
-      lead_event = self.lead_alert.update(CS, self.sm['radarState'].leadOne, self.sm['driverMonitoringState'])
+      lead_event = self.lead_alert.update(CS, self.sm['radarState'].leadOne, self.sm['driverMonitoringState'],
+                                          self.sm['lateralPlan'])
       if lead_event is not None:
         self.events.add(lead_event)
 
